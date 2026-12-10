@@ -12,7 +12,7 @@ variable "admin_token" {
 # CI applies an older release first, then this one, to test the upgrade.
 variable "influxdb_version" {
   type    = string
-  default = "3.12.2"
+  default = "3.12.3"
 }
 
 module "influxdb" {

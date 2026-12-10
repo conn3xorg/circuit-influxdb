@@ -74,8 +74,8 @@ jobs:
         working-directory: examples/local
         run: |
           conn3x init
-          conn3x apply -auto-approve -var influxdb_version=3.12.1
-          conn3x plan -detailed-exitcode -var influxdb_version=3.12.1
+          conn3x apply -auto-approve -var influxdb_version=3.12.2
+          conn3x plan -detailed-exitcode -var influxdb_version=3.12.2
       # Writes a point with the admin token and reads it back over SQL. A
       # request without the token is refused.
       - name: Write a point and query it back

@@ -78,7 +78,7 @@ InfluxDB uploads usage telemetry to InfluxData by default. This circuit turns th
 
 ### Upgrades
 
-Change `influxdb_version` and apply. Conn3x installs that release from the repository and restarts InfluxDB, which keeps its data and tokens. CI does this from 3.12.1 to 3.12.2 on every distribution and reads back a point written before the upgrade. Read InfluxData's release notes before a jump across minor versions.
+Change `influxdb_version` and apply. Conn3x installs that release from the repository and restarts InfluxDB, which keeps its data and tokens. CI does this from 3.12.2 to 3.12.3 on every distribution and reads back a point written before the upgrade. Read InfluxData's release notes before a jump across minor versions.
 
 The circuit doesn't hold the package, so a routine `apt upgrade` or `dnf upgrade` can move InfluxDB past `influxdb_version`. The next plan then shows the difference.
 
@@ -106,7 +106,7 @@ The key in `files/influxdata-archive.asc` is InfluxData's, fingerprint `24C9 75C
 | `ssh_private_key_file` | string | `null` | Path to a private key. When null, Conn3x uses the SSH agent. |
 | `ssh_known_hosts_file` | string | `null` | known_hosts file to check host keys against. When null, `~/.ssh/known_hosts`. Not used for a host object with `host_key`. |
 | `ssh_become` | bool | `false` | Run commands as root through sudo. Set it when `ssh_user` isn't root. |
-| `influxdb_version` | string | `"3.12.2"` | InfluxDB 3 Core release to install. |
+| `influxdb_version` | string | `"3.12.3"` | InfluxDB 3 Core release to install. |
 | `http_bind` | string | `"127.0.0.1:8181"` | Address and port the HTTP API listens on, such as `"192.168.1.30:8181"` or `"[::1]:8181"`. |
 | `node_id` | string | `"primary-node"` | Node ID, the prefix on every path in the data directory. The package's default. Changing it on a server with data starts an empty one beside the old data. |
 | `telemetry` | bool | `false` | Send InfluxData usage telemetry. |
@@ -131,7 +131,7 @@ Requires Conn3x v0.28.0 or later and systemd on each host, with outbound HTTPS t
 
 ## Tested on
 
-Rocky Linux 10, Fedora 45, Ubuntu 24.04 and Debian 13. CI applies [examples/local](examples/local) to each on amd64, first at InfluxDB 3.12.1, then upgrades it to 3.12.2. After each apply it checks that the second plan has no changes. It writes a point with the admin token and queries it back over SQL, checks a request without the token is refused, reads the point again after the upgrade and after restarting the host, and checks the token stayed out of state. The CI containers run with SELinux off. The same steps also passed by hand on Ubuntu 24.04 and Rocky Linux 10 droplets, the Rocky one with SELinux enforcing and no denials in the audit log, including a reboot followed by a clean plan. Switching `set_admin_token` to false there deleted the token file, and the token kept working.
+Rocky Linux 10, Fedora 45, Ubuntu 24.04 and Debian 13. CI applies [examples/local](examples/local) to each on amd64, first at InfluxDB 3.12.2, then upgrades it to 3.12.3. After each apply it checks that the second plan has no changes. It writes a point with the admin token and queries it back over SQL, checks a request without the token is refused, reads the point again after the upgrade and after restarting the host, and checks the token stayed out of state. The CI containers run with SELinux off. The same steps also passed by hand on Ubuntu 24.04 and Rocky Linux 10 droplets, the Rocky one with SELinux enforcing and no denials in the audit log, including a reboot followed by a clean plan. Switching `set_admin_token` to false there deleted the token file, and the token kept working.
 
 ## License
 
