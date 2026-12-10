@@ -91,7 +91,7 @@ jobs:
         run: |
           conn3x apply -auto-approve
           conn3x plan -detailed-exitcode
-          sudo podman exec circuit-influxdb influxdb3 --version | grep -q ' 3\.12\.2,'
+          sudo podman exec circuit-influxdb influxdb3 --version | grep -q ' 3\.12\.3,'
           sudo podman exec circuit-influxdb curl -sSf -H @/root/auth-header 'http://127.0.0.1:8181/api/v3/query_sql?db=ci&q=SELECT+usage+FROM+cpu' | grep -q '"usage":42.5'
       # The token reaches the host write-only, so state holds none of it, and
       # nothing Conn3x writes under .terraform does either. .terraform/modules
