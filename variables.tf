@@ -40,7 +40,7 @@ variable "ssh_become" {
 
 variable "influxdb_version" {
   type        = string
-  default     = "3.12.2"
+  default     = "3.12.3"
   description = "InfluxDB 3 Core release to install from InfluxData's repository, such as \"3.12.2\"."
 
   validation {
